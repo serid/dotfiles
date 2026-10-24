@@ -23,7 +23,7 @@
       "/var/log"
 
       #"/etc/NetworkManager/system-connections"
-      "/var/lib/qBitorrent/"
+      { directory = "/var/lib/qBittorrent/"; user = "qbittorrent"; group = "qbittorrent"; }
     ] ++
     map (x: { directory = x; user = "jit"; group = "jit"; })
       (lib.importTOML ./home-linker/persisted-directories.toml).paths;
@@ -270,6 +270,8 @@
   services.udev.extraRules = ''
     KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{serial}=="*vial:f64c2b3c*", MODE="0660", GROUP="users", TAG+="uaccess", TAG+="udev-acl"
   '';
+
+  services.qbittorrent.enable = true;
 
   # This option defines the first version of NixOS you have installed on this particular machine,
   # and is used to maintain compatibility with application data (e.g. databases) created on older NixOS versions.
