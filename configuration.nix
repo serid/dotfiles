@@ -2,7 +2,7 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ config, pkgs, pkgs-xray, pkgs-old, pkgs-unstable, lib, ... }:
+{ config, pkgs, pkgs-xray, pkgs-jetbrains, pkgs-unstable, lib, ... }:
 {
   fileSystems."/".options = [ "defaults" "size=32G" "mode=755" "noatime" ];
   fileSystems."/nix".options = [ "noatime" ];
@@ -131,7 +131,7 @@
       prismlauncher
       #discord
 
-      pkgs-old.jetbrains.idea-oss
+      pkgs-jetbrains.jetbrains.idea-oss
 
       vscode
       zed-editor

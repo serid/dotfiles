@@ -78,7 +78,7 @@
         "type": "github"
       }
     },
-    "nixpkgs-old": {
+    "nixpkgs-jetbrains": {
       "locked": {
         "lastModified": 1784160687,
         "narHash": "sha256-iYL/bixrb6FlHFu/gIuBYzq6c6lM5AAXsXNSWXtIgQc=",
@@ -131,9 +131,9 @@
         "impermanence": "impermanence",
         "nix-index-database": "nix-index-database",
         "nixpkgs": "nixpkgs",
-        "nixpkgs-xray": "nixpkgs-xray",
-        "nixpkgs-old": "nixpkgs-old",
-        "nixpkgs-unstable": "nixpkgs-unstable"
+        "nixpkgs-jetbrains": "nixpkgs-jetbrains",
+        "nixpkgs-unstable": "nixpkgs-unstable",
+        "nixpkgs-xray": "nixpkgs-xray"
       }
     }
   },
