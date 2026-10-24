@@ -5,7 +5,7 @@
     "diffEditor.renderSideBySide": true,
     "window.customTitleBarVisibility": "windowed",
     "editor.tabSize": 2,
-    "diffEditor.ignoreTrimWhitespace": false,
+    "diffEditor.ignoreTrimWhitespace": true,
     "window.commandCenter": false,
     "chat.disableAIFeatures": true,
     "security.workspace.trust.enabled": false,
