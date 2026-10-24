@@ -2,7 +2,7 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ config, pkgs, pkgs-old, pkgs-unstable, lib, ... }:
+{ config, pkgs, pkgs-xray, pkgs-old, pkgs-unstable, lib, ... }:
 {
   fileSystems."/".options = [ "defaults" "size=32G" "mode=755" "noatime" ];
   fileSystems."/nix".options = [ "noatime" ];
@@ -108,6 +108,7 @@
       bun
       nodejs-slim
       btop
+      bubblewrap
 
       unzip
       ghostty
@@ -126,8 +127,6 @@
       vial
 
       libreoffice
-      xray
-      v2rayn
       proxychains-ng
       prismlauncher
       #discord
@@ -188,6 +187,13 @@
     git-river = "${pkgs.git}/bin/git log --all --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(bold green)(%ar)%C(reset) %C(white)%s%C(reset) %C(dim white)- %an%C(reset)%C(auto)%d%C(reset)'";
     recent-home-changes = "find ~ -xdev -type f -newermt '30 seconds ago'";
     mount-btrfs-volume = "mkdir -p /tmp/workshop/btrfs-vol; sudo mount /dev/disk/by-label/Notroot /tmp/workshop/btrfs-vol";
+    test-proxychains = "proxychains4 curl https://rutracker.org";
+    v2rayN = "${pkgs.bubblewrap}/bin/bwrap \\
+      --bind / / \\
+      --dev /dev \\
+      --proc /proc \\
+      --bind ${pkgs-xray.xray}/bin/ /home/jit/.local/share/v2rayN/bin/xray/ \\
+      -- ${pkgs.v2rayn}/bin/v2rayN";
   };
   programs.fish.interactiveShellInit = ''
     set -g fish_greeting
