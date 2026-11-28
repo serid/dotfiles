@@ -3,6 +3,7 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
     nixpkgs-xray.url = "github:NixOS/nixpkgs/nixos-25.11";
     nixpkgs-jetbrains.url = "github:NixOS/nixpkgs/nixos-25.11";
+    nixpkgs-lmstudio.url = "github:NixOS/nixpkgs/nixos-25.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     impermanence.url = "github:nix-community/impermanence";
     impermanence.inputs.nixpkgs.follows = "nixpkgs";
@@ -11,7 +12,7 @@
     nix-index-database.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = { self, nixpkgs, nixpkgs-xray, nixpkgs-jetbrains, nixpkgs-unstable, impermanence, nix-index-database, ... }@inputs:
+  outputs = { self, nixpkgs, nixpkgs-xray, nixpkgs-jetbrains, nixpkgs-lmstudio, nixpkgs-unstable, impermanence, nix-index-database, ... }@inputs:
     let sharedModules = [
       ./configuration.nix
       ./services.nix
@@ -37,6 +38,7 @@
       specialArgs = {
         pkgs-xray = nixpkgs-xray.legacyPackages.x86_64-linux;
         pkgs-jetbrains = nixpkgs-jetbrains.legacyPackages.x86_64-linux;
+        pkgs-lmstudio = nixpkgs-lmstudio.legacyPackages.x86_64-linux;
         pkgs-unstable = nixpkgs-unstable.legacyPackages.x86_64-linux;
       };
       modules = sharedModules ++ [
