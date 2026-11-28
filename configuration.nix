@@ -25,13 +25,13 @@
       #"/etc/NetworkManager/system-connections"
       { directory = "/var/lib/qBittorrent/"; user = "qbittorrent"; group = "qbittorrent"; }
     ] ++
-    map (x: { directory = x; user = "jit"; group = "jit"; })
+    map (x: { directory = x; user = "jit"; group = "users"; })
       (lib.importTOML ./home-linker/persisted-directories.toml).paths;
 
     files = [
       "/etc/machine-id"
     ] ++
-    map (x: { file = x; parentDirectory = { user = "jit"; group = "jit"; }; })
+    map (x: { file = x; parentDirectory = { user = "jit"; group = "users"; }; })
       (lib.importTOML ./home-linker/persisted-files.toml).paths;
   };
 
