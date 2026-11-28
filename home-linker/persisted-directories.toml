@@ -62,4 +62,6 @@ paths = [
   "/home/jit/.config/libreoffice/",
 
   "/home/jit/.config/JetBrains/",
+
+  "/home/jit/.codex/sessions/",
 ]

@@ -76,4 +76,6 @@ paths = [
   "/home/jit/.config/vlc/vlcrc",
 
   "/home/jit/.codex/history.jsonl",
+  "/home/jit/.codex/config.toml",
+  "/home/jit/.codex/models.json",
 ]
