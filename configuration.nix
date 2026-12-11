@@ -107,8 +107,10 @@
       
       bun
       nodejs-slim
+      python315
       btop
       bubblewrap
+      steam-run
 
       unzip
       ghostty
@@ -126,6 +128,8 @@
       #kdePackages.karousel
       vial
 
+      blender
+      ffmpeg-headless
       libreoffice
       proxychains-ng
       prismlauncher
@@ -227,6 +231,8 @@
       ${pkgs.bat}/bin/bat $argv
     end
 
+    # Many commands detect pipe and disable color in output.
+    # Use `lessinter` to view colored formatted command output in `less`
     function lessinter
       ${pkgs.expect}/bin/unbuffer $argv | less
     end
